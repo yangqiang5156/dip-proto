@@ -32,9 +32,16 @@ export function WorkbenchDate() {
   }, []);
   const date = getWorkbenchDate(now);
   return (
-    <aside className="wb-date" aria-label="当前日期与周次">
-      <span className="wb-date-icon"><CalendarDays size={23} aria-hidden="true" /></span>
-      <div><time dateTime={date.dateTime}>{date.date}</time><p>{date.weekday}<span aria-hidden="true"> · </span><span title="周一为一周开始，含当年第一个周四的周为第 1 周">{date.weekYear}年第 {date.week} 周</span></p></div>
+    <aside
+      className="wb-date"
+      aria-label="当前日期与周次"
+      title={`周一为一周开始，含当年第一个周四的周为第 1 周（${date.weekYear}年第 ${date.week} 周）`}
+    >
+      <CalendarDays size={14} aria-hidden="true" />
+      <time dateTime={date.dateTime}>{date.date}</time>
+      <span>{date.weekday}</span>
+      <span aria-hidden="true">·</span>
+      <span>第 {date.week} 周</span>
     </aside>
   );
 }
